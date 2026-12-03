@@ -27,7 +27,13 @@ author:
         city: Dundee
         country: Scotland
 abstract: |
-  Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text. Dummy abstract text.
+  **Background.** Why the work was done. PeerJ abstracts are limited to 500 words (3,000 characters), with no footnotes or references.
+
+  **Methods.** How it was done. Each subheading is bold, followed by a full stop, and starts a new paragraph.
+
+  **Results.** What was found. Spell out uncommon abbreviations at first use.
+
+  **Conclusions.** What it means.
 keywords: [template, demo]
 reference-section-title: References
 bibliography: sample.bib
@@ -49,7 +55,7 @@ Use section and subsection commands to organize your document. Quarto handles al
 
 ## Figures and Tables
 
-You can include images via the usual Markdown mechanism. The following generates @fig-view below.
+You can include images via the usual Markdown mechanism. The following generates the image in @fig-view below. PeerJ asks for "Fig. 1" within a sentence (`@fig-view`) but "Figure 1" at the start of one (`Figure [-@fig-view]`), so: Figure [-@fig-view] shows a view. Number figures in the order they are first cited. For a LaTeX submission, figures stay embedded in the PDF, but each must also be uploaded as a separate file (e.g. `Figure 1.png`).
 
 ```
 ![An example image.](view.jpg){#fig-view}
@@ -74,7 +80,9 @@ As with figures, table labels must start with `tbl-`.
 
 ## Citations
 
-Quarto formats citations and references automatically using the bibliography records in your .bib file, which you can edit via the project menu. Use `@` for an inline citation, like @Figueredo:2009dg, and `[@...]` for a citation in parentheses [@Figueredo:2009dg].
+Quarto formats citations and references automatically using the bibliography records in your .bib file, in PeerJ style (via `peerj.csl`). Use `@` for an inline citation, like @Figueredo:2009dg, and `[@...]` for a citation in parentheses [@Figueredo:2009dg]. Up to three authors are all listed [@Wood:2016]; four or more are shortened with "et al." [@Miller:2013]. Separate several citations with semicolons, `[@Miller:2013; @Wood:2016]`, giving [@Miller:2013; @Wood:2016]. PeerJ wants these in chronological order, so list them oldest first.
+
+Cite unpublished work and personal communications in the text only, not in the reference list, e.g. (A Castillo, 2000, unpublished data) or (A Castillo, 2000, pers. comm.).
 
 ## Mathematics
 
@@ -104,7 +112,7 @@ You can make lists with automatic numbering \dots
 
 We hope you find write Quarto useful for your PeerJ submission, and please let us know if you have any feedback. Further examples with dummy text are included in the following pages.
 
-# Methods
+# Materials & Methods
 
 \lipsum[4] % Dummy text
 
@@ -125,7 +133,7 @@ We hope you find write Quarto useful for your PeerJ submission, and please let u
 \label{fig:results}
 \end{figure}
 
-Reference to Figure \ref{fig:results}.
+Reference to Fig. \ref{fig:results}.
 
 # Results
 
@@ -144,4 +152,6 @@ Reference to Figure \ref{fig:results}.
 # Acknowledgments
 
 So long and thanks for all the fish.
+
+Do not acknowledge funders here: PeerJ collects a separate funding statement. Everyone named here must be told that they are named.
 

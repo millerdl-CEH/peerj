@@ -1,16 +1,18 @@
-$-- Implements bibliography support support for natbib and biblatex
+$-- Bibliography configuration for natbib and biblatex.
 $--
-$-- %%%% TODO %%%%%
-$-- Customize is needed, otherwise remove this partials to use Quarto default one.
-$-- Instead of providing an empty one if your format does not need those insertion, set `biblio-config: false` in YAML configuration.
-$-- %%%%%%%%%%%%%%%%
-
-$-- biblio-config: false will not emit the bibliography configuration. 
-$-- This is useful if the bibliography configuration is already handled by a class file, for example.
+$-- wlpeerj.cls already loads natbib (with no options) and calls \bibliographystyle{apalike}.
+$-- So for natbib we must not load the package again: a second \usepackage[...]{natbib} with
+$-- options gives an option clash, and a second \bibliographystyle makes BibTeX fail with
+$-- "Illegal, another \bibstyle command". Instead, set the citation style with \setcitestyle.
+$-- PeerJ in-text citations use round brackets, e.g. (Smith, Jones & Johnson, 2004), and that
+$-- default comes from `natbiboptions: round` in _extension.yml.
+$--
+$-- Set `biblio-config: false` to emit nothing here.
 $if(biblio-config)$ $-- <-- QUARTO ONLY VARIABLE
 $if(natbib)$
-\usepackage[$natbiboptions$]{natbib}
-\bibliographystyle{$if(biblio-style)$$biblio-style$$else$plainnat$endif$}
+$if(natbiboptions)$
+\setcitestyle{$for(natbiboptions)$$natbiboptions$$sep$,$endfor$}
+$endif$
 $endif$
 $if(biblatex)$
 \usepackage[$if(biblio-style)$style=$biblio-style$,$endif$$for(biblatexoptions)$$biblatexoptions$$sep$,$endfor$]{biblatex}

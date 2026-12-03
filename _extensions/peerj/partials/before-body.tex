@@ -9,4 +9,8 @@ $endif$
 \begin{abstract}
 $abstract$
 \end{abstract}
+\flushbottom
 \maketitle
+$-- must follow \maketitle: article's \maketitle sets page 1 to 'plain' (a bare page number),
+$-- whereas the Overleaf/PeerJ original has no footer on the title page
+\thispagestyle{empty}

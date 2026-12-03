@@ -7,6 +7,13 @@ $-- %%%% TODO %%%%%
 $-- Customize is needed, otherwise remove this partials to use Quarto default one
 $-- %%%%%%%%%%%%%%%%
 
+$if(natbib)$
+$else$
+% wlpeerj.cls always loads natbib, which breaks citeproc's bibliography
+% ("Bibliography not compatible with author-year citations") and clashes with biblatex.
+% Unless natbib is the citation method, mark it as already loaded so the class skips it.
+\expandafter\def\csname ver@natbib.sty\endcsname{0000/00/00 skipped by the PeerJ Quarto format}
+$endif$
 \documentclass[
 $if(fleqn)$
   fleqn,

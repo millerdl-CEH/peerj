@@ -47,7 +47,4 @@ $if(block-headings)$
 \makeatother
 $endif$
 
-\flushbottom
-\thispagestyle{empty}
-
 $pandoc.tex()$
